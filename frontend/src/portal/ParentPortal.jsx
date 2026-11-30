@@ -4,7 +4,7 @@ import {useState,useContext,createContext} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {api,auth} from '../api';
 import {useGet,SubTabs,mask,T,Sel,useSite} from '../components/common';
-import {EVENTS,ACHIEVEMENTS} from '../content';
+import {EVENTS,ACHIEVEMENTS,syllabusFor} from '../content';
 import ForgotPassword from '../components/ForgotPassword';
 import {saveHtml,receiptHtml,reportHtml} from '../components/download';
 import Notices from '../pages/Notices';
@@ -76,7 +76,7 @@ const Fees=()=><SubTabs tabs={[['Fee Structure',FeeStructure],['Online Payment',
 
 /* ---------- Academic Info ---------- */
 const Timetable=NeedKid(({kid})=>{const[t]=useGet('/parent/timetable?child='+kid.id);return<div className="card"><h3>Timetable — Class {kid.class}-{kid.section}</h3>{t&&t.length?<div className="tw"><table><thead><tr><th>Day</th>{PERIOD_TIMES.map(p=><th key={p}>{p}</th>)}</tr></thead><tbody>{t.map(r=><tr key={r[0]}><th>{r[0]}</th>{r[1].map((x,i)=><td key={i}>{x}</td>)}</tr>)}</tbody></table></div>:<p>{t?'Timetable not added yet.':'Loading…'}</p>}<small>Set by the school office.</small></div>});
-const Syllabus=NeedKid(({kid})=>{const s=SYLLABUS[kid.class];return<div><h3>Syllabus — Class {kid.class}</h3>{s?<div className="grid">{s.map(x=><div className="card" key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p><button className="sm alt" onClick={()=>alert('Syllabus PDF will be available here once uploaded by the school.')}>Download PDF</button></div>)}</div>:<p>Syllabus not added yet.</p>}<Sample/></div>});
+const Syllabus=NeedKid(({kid})=>{const s=SYLLABUS[kid.class],f=syllabusFor(kid.class);return<div><h3>Syllabus — Class {kid.class}</h3>{f?<div className="card dlbar"><div><h3>{f[0]}: syllabus guide</h3><p>{f[2]}. Subject-wise topics, marks and assessment pattern.</p></div><a className="btn" href={f[1]} download>Download PDF</a></div>:s?<div className="grid">{s.map(x=><div className="card" key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p></div>)}</div>:<p>Syllabus not added yet.</p>}</div>});
 function CalendarTab(){const now=todayStr();return<div className="card"><h3>Academic Calendar 2026-27</h3><div className="tw"><table><tbody>{CALENDAR.map(e=><tr key={e[0]+e[1]} style={{opacity:e[0]<now?.5:1}}><td>{nice(e[0])}</td><td>{e[1]}</td><td><span className="tag">{e[2]}</span></td></tr>)}</tbody></table></div><Sample/></div>}
 const Homework=NeedKid(({kid})=>{const[h,load]=useGet('/parent/homework?child='+kid.id);return<div className="card"><h3>Homework — Class {kid.class}-{kid.section}</h3>{(h||[]).map(x=><div className="msg" key={x.id}><b>{x.subject}: {x.title}</b><p>{x.desc}</p><small>Posted {x.date} · Due {x.due?nice(x.due):'—'}</small><p>{x.done?<span className="ok">✔ Submitted</span>:<button className="sm" onClick={async()=>{await api('/parent/homework',{hwId:x.id,studentId:kid.id});load()}}>Mark as submitted</button>}</p></div>)}{h&&!h.length&&<p>No homework right now.</p>}</div>});
 const Materials=NeedKid(({kid})=>{const[l]=useGet('/parent/materials?child='+kid.id);return<div className="card"><h3>Study Material</h3><T head={['Date','Subject','Title','Open']} rows={(l||[]).map(x=>[x.date,x.subject,x.title,x.kind==='Link'?<a className="btn sm" href={x.link} target="_blank" rel="noopener noreferrer">Open link</a>:x.data?<a className="btn sm" href={x.data} download={x.fileName}>Download</a>:<small>{x.fileName}</small>])} empty="No study material shared yet."/></div>});

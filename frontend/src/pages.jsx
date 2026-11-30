@@ -1,7 +1,7 @@
 import {useState,useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import {api} from './api';
-import {SCHOOL,VISION,MISSION,PRINCIPAL,MANAGEMENT,ACHIEVEMENTS,HIGHLIGHTS,QUICK,EVENTS,GALLERY} from './content';
+import {SCHOOL,VISION,MISSION,PRINCIPAL,MANAGEMENT,ACHIEVEMENTS,HIGHLIGHTS,QUICK,EVENTS,GALLERY,assetPath} from './content';
 
 const Sec=({id,title,sub,children})=><section className="sec" id={id}><h2>{title}</h2>{sub&&<p className="sub">{sub}</p>}{children}</section>;
 
@@ -10,7 +10,7 @@ export function Home(){
   return<>
     <section className="hero"><div><span className="badge">Admissions Open</span><h1>Let’s your child fly.</h1><p>{SCHOOL.motto}. A caring school for Nursery to Class 10, with a parent portal that keeps you close to your child’s day.</p>
       <Link className="btn" to="/admissions">Apply for admission</Link> <Link className="btn alt" to="/login">Parent login</Link></div>
-      <img src="./logo.jpg" alt="MS Little Champs School emblem"/></section>
+      <img src={assetPath('/logo.jpg')} alt="MS Little Champs School emblem"/></section>
     <Sec title="Highlights"><div className="grid">{HIGHLIGHTS.map(h=><div className="card hl" key={h[1]}><div className="ico">{h[0]}</div><h3>{h[1]}</h3><p>{h[2]}</p></div>)}</div></Sec>
     <Sec title="Quick Links"><div className="grid">{QUICK.map(q=><Link className="card ql" key={q[0]} to={q[1]}><h3>{q[0]} →</h3><p>{q[2]}</p></Link>)}</div></Sec>
     <Sec title="Latest Updates"><div className="card">{n.length?n.map(x=><p key={x.id}><span className="tag">{x.date}</span>{x.title}</p>):<p>No updates yet.</p>}<Link to="/notices">All notices →</Link></div></Sec>
