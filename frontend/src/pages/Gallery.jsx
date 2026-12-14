@@ -1,6 +1,4 @@
 // GALLERY PAGE: photos and videos from ../content.js plus anything the admin uploads in Admin → Gallery & Content
-import {Sec,VideoCard,useSite} from '../components/common';
-import {GALLERY_PHOTOS,VIDEOS} from '../content';
-export default function Gallery(){const site=useSite(),photos=[...site.photos.map(x=>[x.data,x.name]),...GALLERY_PHOTOS],videos=[...site.videos.map(x=>({title:x.title,id:x.vid})),...VIDEOS];
-  return<><h1>Gallery</h1><Sec title="Photos"><div className="gal">{photos.map((g,i)=><figure key={i}><img src={g[0]} alt={g[1]} loading="lazy"/><figcaption>{g[1]}</figcaption></figure>)}</div></Sec>
-  <Sec title="Videos"><div className="grid">{videos.map(v=><VideoCard key={v.title+(v.id||v.src)} v={v}/>)}</div></Sec></>}
+import {Sec} from '../components/common';
+import {EVENT_PHOTOS,FACILITY_PHOTOS,GALLERY_PHOTOS,EVENT_VIDEOS} from '../content';
+export default function Gallery(){const photos=[...GALLERY_PHOTOS,...EVENT_PHOTOS.map(([title,src])=>[src,title]),...FACILITY_PHOTOS.map(([title,src])=>[src,title])];return<><h1>Gallery</h1><Sec title="Gallery"><div className="gal">{photos.map(([src,title])=><figure key={src}><img src={src} alt={title} loading="lazy"/><figcaption>{title}</figcaption></figure>)}</div></Sec><Sec title="Videos"><div className="grid">{EVENT_VIDEOS.map(v=><div className="card vid" key={v.src}><video controls preload="none" playsInline poster={v.poster} src={v.src}/><h3>{v.title}</h3></div>)}</div></Sec></>}

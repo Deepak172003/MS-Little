@@ -1,4 +1,3 @@
 // INFRASTRUCTURE PAGE: edit the list below.
-import {CardGrid} from '../components/common';
-const ITEMS=[['Classrooms','Bright, well-ventilated rooms.'],['Library','Story books to reference shelves.'],['Computer Lab','Hands-on computer classes.'],['Science Lab','Physics, chemistry and biology practicals.'],['Playground','Open space for sports and assembly.'],['Transport','Bus routes with pickup and drop timing.']];
-export default()=><><h1>Infrastructure & Facilities</h1><CardGrid items={ITEMS}/></>;
+import {FACILITY_PHOTOS} from '../content';
+export default()=><><h1>Infrastructure & Facilities</h1><div className="grid3">{FACILITY_PHOTOS.map(([title,src,description])=><article className="card" key={title}><img src={src} alt={title} loading="lazy" style={{width:'100%',height:220,objectFit:'cover',borderRadius:12}}/><h3>{title}</h3><p>{description}</p></article>)}</div></>;
