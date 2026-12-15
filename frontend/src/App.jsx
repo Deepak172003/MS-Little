@@ -6,9 +6,10 @@ import Home from './pages/Home';import About from './pages/About';import Academi
 import Admissions from './pages/Admissions';import Gallery from './pages/Gallery';import News from './pages/News';
 import Footer from './components/Footer';import FloatingActions from './components/FloatingActions';import Effects from './components/Effects';
 import Terms from './pages/Terms';import Privacy from './pages/Privacy';import Contact from './pages/Contact';
+import Careers from './pages/Careers';
 import {assetPath} from './content';
 const NAV=[['/','Home'],['/about','About Us'],['/academics','Academics'],['/admissions','Admission'],['/news','Events'],['/infrastructure','Facilities'],['/gallery','Gallery'],['/contact','Contact']];
-const ROUTES=[['/',Home],['/about',About],['/academics',Academics],['/infrastructure',Infrastructure],['/admissions',Admissions],['/gallery',Gallery],['/news',News],['/contact',Contact],['/terms',Terms],['/privacy',Privacy],['*',Home]];
+const ROUTES=[['/',Home],['/about',About],['/academics',Academics],['/infrastructure',Infrastructure],['/admissions',Admissions],['/gallery',Gallery],['/news',News],['/contact',Contact],['/careers',Careers],['/terms',Terms],['/privacy',Privacy],['*',Home]];
 function Dropdown({label,items}){const[open,setOpen]=useState(false),{pathname}=useLocation(),act=items.some(i=>i[0]===pathname);useEffect(()=>setOpen(false),[pathname]);
   return<div className={'dd'+(open?' open':'')+(act?' act':'')}><button className="dd-btn" aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(!open)}>{label} <span className="caret" aria-hidden="true">▾</span></button><div className="dd-menu">{items.map(i=><NavLink key={i[0]} to={i[0]} end>{i[1]}</NavLink>)}</div></div>}
 function Header(){const[open,setOpen]=useState(false),[sc,setSc]=useState(false),{pathname}=useLocation();useEffect(()=>setOpen(false),[pathname]);

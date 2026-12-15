@@ -42,11 +42,14 @@ export default function About() {
       </Sec>
       <Sec id="vm" title="Vision & Mission">
         <div className="grid2">
-          <div className="card">
+          <div className="card vm-card vision-card">
+            <div className="ico">✨</div>
             <h3>Our Vision</h3>
             <p>{VISION}</p>
+            <p>We want every learner to feel safe, valued and ready to meet new challenges with curiosity and confidence.</p>
           </div>
-          <div className="card">
+          <div className="card vm-card mission-card">
+            <div className="ico">🌱</div>
             <h3>Our Mission</h3>
             <ul>
               {MISSION.map((m) => (
@@ -55,6 +58,7 @@ export default function About() {
             </ul>
           </div>
         </div>
+        <div className="values-strip"><h3>What guides us</h3><p>Care · Curiosity · Confidence · Respect</p></div>
       </Sec>
       <Sec id="principal" title="Principal’s Message">
         <div className="card pr">

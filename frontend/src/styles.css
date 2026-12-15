@@ -395,3 +395,17 @@ header.site-header.scrolled{height:68px}
  .site-header nav.nav>a::after{display:none}
 }
 @media(max-width:380px){.brand-name strong{font-size:14px}.brand-name small{font-size:10px}.site-header a.brand{gap:8px}}
+
+/* Compact footer branding, plus clear About and Careers panels. */
+.ft .ft-logo{width:76px;height:76px;border-width:2px;box-shadow:0 3px 10px #0004}
+.ft .socrow{gap:9px}
+.ft .socrow a{width:34px;height:34px;animation:none}
+.ft .socrow a svg{width:18px;height:18px}
+.vm-card{position:relative;overflow:hidden;border:1px solid #dbe7f4;background:linear-gradient(145deg,#fff 55%,#f0f7ff)}
+.vm-card h3{font-size:23px;color:#123e6e}
+.vm-card .ico{font-size:31px;margin-bottom:6px}
+.mission-card{background:linear-gradient(145deg,#fff 50%,#f3f9ee)}
+.values-strip{margin:18px auto 0;padding:17px 22px;max-width:760px;text-align:center;background:#123e6e;color:white;border-radius:16px}
+.values-strip h3{margin:0 0 5px}.values-strip p{margin:0;color:#d7e8fb;font-weight:700;letter-spacing:.3px}
+.info-card,.career-card{max-width:760px;margin:0 auto}
+.info-card .btn,.career-card .btn{display:inline-flex;text-decoration:none}

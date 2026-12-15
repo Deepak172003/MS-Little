@@ -1,0 +1,4 @@
+import {CONTACT,whatsappUrl} from '../content';
+import {Sec} from '../components/common';
+
+export default function Careers(){return <><h1>Careers</h1><Sec title="Grow with our school" sub="Help children learn, explore and grow in a caring school community."><div className="card career-card"><h3>We welcome thoughtful educators and school support professionals</h3><p>If you are interested in working with MS Little Champs School, share your CV and a short introduction. The school will contact you if a suitable opportunity is available.</p><div className="btnrow left"><a className="btn" href={'mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Career enquiry - MS Little Champs School')}>Email your CV</a><a className="btn alt" href={whatsappUrl('Hello, I am interested in career opportunities at MS Little Champs School. Please let me know how I can share my CV.')}>Enquiry</a></div><p><small>{CONTACT.email} · {CONTACT.phone}</small></p></div></Sec></>}
