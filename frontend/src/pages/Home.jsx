@@ -10,7 +10,7 @@ const COLORS=['#7cb342','#ffb300','#1b3a5c','#ee7f1a','#8e24aa','#d81b60'];
 export default function Home(){const site=useSite(),pg=site.pages;return<>
   <h1 className="sr-only">MS Little Champs School – Nursery to Class 10</h1>
   <BannerSlider/>
-  <section className="sec"><div className="split2"><div><h2>{WELCOME.title[0]}<em>{WELCOME.title[1]}</em></h2><span className="bar"/>{[pg.welcome||WELCOME.text[0],...WELCOME.text.slice(1)].map(t=><p key={t}>{t}</p>)}<Link className="btn" to="/about">Read more →</Link></div><img className="wimg" src={assetPath('/photos/event-4.webp')} alt="Students of MS Little Champs School enjoying a school activity"/></div>
+  <section className="sec"><div className="split2"><div><h2>{WELCOME.title[0]}<em>{WELCOME.title[1]}</em></h2><span className="bar"/>{[pg.welcome||WELCOME.text[0],...WELCOME.text.slice(1)].map(t=><p key={t}>{t}</p>)}<Link className="btn" to="/about">Read more →</Link></div><img className="wimg" src={assetPath('/photos/facilities/playground.jpg')} alt="Students playing together in the school playground"/></div>
     <div className="grid hlgrid" style={{marginTop:26}}>{HIGHLIGHTS.map(h=><div className="card hl" key={h[1]}><div className="ico">{h[0]}</div><h3>{h[1]}</h3><p>{h[2]}</p></div>)}</div></section>
   <Sec title="Our Approach"><div className="appr">
     <div className="col">{APPROACH.slice(0,3).map((a,i)=><div className="ai" key={a[0]}><span className="num" style={{background:COLORS[i]}}>0{i+1}</span><div><h3>{a[0]}</h3><p>{a[1]}</p></div></div>)}</div>

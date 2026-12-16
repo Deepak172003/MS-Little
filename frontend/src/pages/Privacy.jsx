@@ -1,15 +1,13 @@
-// PRIVACY POLICY. Edit the text below. (Have the school’s lawyer review it before going live.)
+// PRIVACY POLICY for the public school website.
 import LegalPage from '../components/LegalPage';
 import {CONTACT,LEGAL_UPDATED} from '../content';
 const S=[
-['Who we are',['MS Little Champs School, '+CONTACT.address.slice(1).join(', ')+' (“the school”, “we”). This policy explains what information we collect through our website and portals, how we use it and how we protect it.']],
-['Information we collect',[['Enquiry and contact forms: parent name, phone number, class applying for and your message.','Parent Portal: your name, mobile number, email and address, and your child’s details such as name, class, attendance, homework, exam results and fee records.','Teacher and Admin Panels: staff names, contact details and the records they enter.','Payments: fees are processed by an authorised payment gateway. We do not store your card or bank details.','Basic technical information, such as your browser type, to keep the website working.']]],
-['How we use it',[['To answer enquiries and process admissions.','To run the portals: attendance, homework, results, fee records and messages between school and parents.','To send notices and alerts about your child’s school life.','To keep the website and children’s information safe.','To meet legal and board requirements.']]],
-['Who we share it with',['We do not sell your information. We share it only with:',['payment gateway, SMS, WhatsApp and email service providers that help us run the service;','the teachers and staff who need it for their work;','government or board authorities, when the law requires it.']]],
-['Children’s information and photographs',['Children’s details are visible only to their parents and to authorised school staff. Photographs, names, marks and videos of children are published on the website only with the written consent of their parents. You can ask us to remove a photograph or name at any time.']],
-['Security and storage',['Access to the portals needs a registered mobile number and an OTP or password. Staff accounts are limited to what each person needs. We keep records only for as long as they are needed for school, legal or board purposes.']],
-['Your choices',['You may ask to see, correct or delete your information, subject to the school’s legal and record-keeping duties. Write to '+CONTACT.email+'.']],
-['Do Not Disturb (DND) policy',['If you do not want SMS, WhatsApp or email alerts, write to '+CONTACT.email+' with your child’s name, class and your registered mobile number, and we will remove you from the alerts list. Important notices about fees, safety or exams may still appear in your Parent Portal.']],
-['Changes to this policy',['We may change this policy from time to time. Changes take effect when they are published on this page.']],
+['Who we are',['MS Little Champs School, '+CONTACT.address.slice(1).join(', ')+' (“the school”, “we”). This policy explains how we handle information shared through the public school website.']],
+['Information you share',['If you contact us through an enquiry form, we receive the details you enter, such as your name, phone number, class of interest and message. If you contact us by email, phone or WhatsApp, we receive the information you choose to share through that service.']],
+['How we use information',['We use enquiry details to respond to questions and discuss admissions or school information. We do not sell enquiry details. We may share information with service providers when needed to operate the website or reply to your request, and when required by law.']],
+['External services',['Links to WhatsApp, email, maps and social media open services operated by others. Their own privacy policies apply when you use those services.']],
+['Children’s photographs',['Photographs, names and videos of children are published on this website only with the written consent of their parents. To ask about a photograph or request its removal, contact the school.']],
+['Your choices',['You may ask us to review, correct or delete information you sent through the website, subject to school record-keeping duties. Write to '+CONTACT.email+'.']],
+['Changes to this policy',['We may update this policy from time to time. Changes take effect when published on this page.']],
 ['Contact us',['Questions about privacy: '+CONTACT.email+' or '+CONTACT.phone+'.']]];
-export default()=><LegalPage title="Privacy Policy" updated={LEGAL_UPDATED} intro="We respect your family’s privacy. This policy explains how the school handles your information." sections={S}/>;
+export default()=><LegalPage title="Privacy Policy" updated={LEGAL_UPDATED} intro="We respect your family’s privacy. This policy explains how the school handles information shared through this website." sections={S}/>;
