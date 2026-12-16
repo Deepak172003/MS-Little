@@ -44,6 +44,4 @@ export const APPLY_STEPS=['Submit online enquiry','Visit school for interaction'
 export const ADMISSION_FORM=assetPath('/downloads/admission-form.pdf');
 export const BROCHURE=assetPath('/downloads/school-brochure.pdf');
 export const SYLLABUS_FILES=[['Nursery, LKG & UKG',assetPath('/downloads/syllabus-nursery-ukg.pdf'),'Subject overview for the pre-primary stage'],['Classes 1–5',assetPath('/downloads/syllabus-classes-1-5.pdf'),'Subject overview for the primary stage'],['Classes 6–7',assetPath('/downloads/syllabus-classes-6-7.pdf'),'Subject overview for the middle stage'],['Class 8',assetPath('/downloads/syllabus-class-8.pdf'),'CBSE syllabus guide, session 2026-27'],['Class 9',assetPath('/downloads/syllabus-class-9.pdf'),'CBSE syllabus guide, session 2025-26'],['Class 10',assetPath('/downloads/syllabus-class-10.pdf'),'CBSE syllabus guide, session 2025-26']];
-// which syllabus file belongs to a class (used by the Parent Portal)
-export const syllabusFor=c=>{c=String(c).toUpperCase();if(['NURSERY','LKG','UKG','PLAY GROUP'].includes(c))return SYLLABUS_FILES[0];if(['1','2','3','4','5'].includes(c))return SYLLABUS_FILES[1];if(['6','7'].includes(c))return SYLLABUS_FILES[2];if(c==='8')return SYLLABUS_FILES[3];if(c==='9')return SYLLABUS_FILES[4];if(c==='10')return SYLLABUS_FILES[5];return null};
 export const LEGAL_UPDATED='23 November 2026';
